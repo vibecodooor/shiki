@@ -163,6 +163,14 @@ export function createTransformerFactory(
         if (!twoslash)
           return
         this.addClassToHast(pre, 'twoslash lsp')
+
+        // Multi-theme blocks let the page choose the active colors.
+        if (!('theme' in this.options) || this.options.theme === 'none' || this.options.rootStyle != null)
+          return
+
+        const { bg, fg } = this.options
+        if (bg && fg && typeof pre.properties.style === 'string')
+          pre.properties.style += `;--twoslash-theme-bg:${bg};--twoslash-theme-fg:${fg}`
       },
       code(codeEl) {
         const twoslash = map.get(this.meta)

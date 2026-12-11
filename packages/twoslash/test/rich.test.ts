@@ -93,6 +93,20 @@ Number.parseInt(todo.title, 10);
   await expect(styleTag + htmlNoTheme).toMatchFileSnapshot('./out/rich/rich-none-theme.html')
 })
 
+it('uses the single theme colors for rich popups', async () => {
+  const html = await codeToHtml('console.error\n//       ^|', {
+    lang: 'ts',
+    theme: 'night-owl',
+    transformers: [
+      transformerTwoslash(),
+    ],
+  })
+
+  expect(html).toContain('twoslash-completion-list')
+  expect(html).toContain('--twoslash-theme-bg:#011627')
+  expect(html).toContain('--twoslash-theme-fg:#d6deeb')
+})
+
 it('error rendering hover', async () => {
   const code = `
 // @errors: 2540

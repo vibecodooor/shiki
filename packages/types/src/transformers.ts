@@ -1,5 +1,5 @@
 import type { Element, Root } from 'hast'
-import type { CodeToHastOptions } from './options'
+import type { CodeToHastOptions, CodeToHastRenderOptions } from './options'
 import type { CodeToTokensOptions, ThemedToken, TokensResult } from './tokens'
 
 export interface TransformerOptions {
@@ -29,6 +29,7 @@ export interface ShikiTransformerContextSource extends ShikiTransformerContextCo
  * Transformer context for HAST related hooks
  */
 export interface ShikiTransformerContext extends ShikiTransformerContextSource {
+  options: CodeToHastRenderOptions
   readonly tokens: ThemedToken[][]
   readonly root: Root
   readonly pre: Element
